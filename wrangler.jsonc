@@ -17,6 +17,10 @@
     {
       "pattern": "parichaybera.beudyami.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "drprbr-admin01.beudyami.com",
+      "custom_domain": true
     }
   ]
 }

@@ -1,5 +1,7 @@
 const SESSION_COOKIE = "drpb_admin_session";
 const CACHE_TTL = 300; // 5 min edge cache, purged instantaneously on publish/update/delete
+const PUBLIC_ORIGIN = "https://parichaybera.beudyami.com";
+const ADMIN_HOST = "drprbr-admin01.beudyami.com";
 
 function esc(str) {
   return String(str ?? "")
@@ -68,14 +70,14 @@ async function isAdmin(request, env) {
   return ageMs >= 0 && ageMs < 7 * 24 * 60 * 60 * 1000;
 }
 
-async function purgeBlogCaches(origin, slug) {
+async function purgeBlogCaches(_origin, slug) {
   const cache = caches.default;
   const paths = ["/blog/", "/blog", "/blog-sitemap.xml"];
   if (slug) {
     paths.push(`/blog/${slug}`, `/blog/${slug}/`);
   }
   await Promise.all(
-    paths.map((p) => cache.delete(new Request(`${origin}${p}`)))
+    paths.map((p) => cache.delete(new Request(`${PUBLIC_ORIGIN}${p}`)))
   );
 }
 
@@ -441,12 +443,26 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+    const isAdminHost = url.hostname === ADMIN_HOST;
     const cache = caches.default;
 
     // ------------------------------------------------------------------
-    // Auth endpoints
+    // Dedicated Admin Subdomain (drprbr-admin01.beudyami.com)
+    // ------------------------------------------------------------------
+    if (isAdminHost && (path === "/" || path === "/admin" || path === "/admin/")) {
+      return htmlResponse(renderAdminHtml(), 200, "no-store");
+    }
+
+    // Block /admin/ on public domain
+    if (!isAdminHost && (path === "/admin" || path === "/admin/")) {
+      return new Response("Not Found", { status: 404 });
+    }
+
+    // ------------------------------------------------------------------
+    // Auth endpoints (admin subdomain only)
     // ------------------------------------------------------------------
     if (path === "/api/login" && request.method === "POST") {
+      if (!isAdminHost) return new Response("Not Found", { status: 404 });
       if (!env.ADMIN_PASSWORD) {
         return json({ error: "ADMIN_PASSWORD secret is not configured in Cloudflare Workers." }, 500);
       }
@@ -614,13 +630,6 @@ export default {
         await purgeBlogCaches(url.origin, existing?.slug);
         return json({ ok: true });
       }
-    }
-
-    // ------------------------------------------------------------------
-    // Admin Dashboard
-    // ------------------------------------------------------------------
-    if (path === "/admin" || path === "/admin/") {
-      return htmlResponse(renderAdminHtml(), 200, "no-store");
     }
 
     // ------------------------------------------------------------------
