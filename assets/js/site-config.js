@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Central India-Market Localization Configuration
  * -------------------------------------------------------------------------
  * Update the flagged [CONFIRM_IN_*] fields below with your verified Indian
