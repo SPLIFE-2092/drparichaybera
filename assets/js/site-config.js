@@ -118,7 +118,7 @@ window.SITE_CONFIG = {
 
   // Booking submission endpoint (leave empty to save in local session demo mode & show confirmation note)
   booking: {
-    submitEndpoint: "", // e.g., "/api/bookings"
+    submitEndpoint: "/api/bookings",
     calendlyUrl: ""
   },
 

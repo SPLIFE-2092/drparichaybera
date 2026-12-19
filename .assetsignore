@@ -2,6 +2,8 @@
 .gitignore
 .assetsignore
 wrangler.jsonc
+schema.sql
+src
 LOCALIZATION_CHANGELOG.md
 assets/images/*
 !assets/images/drpb/

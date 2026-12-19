@@ -1,9 +1,18 @@
 {
   "name": "drparichaybera",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS"
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "drparichaybera-db",
+      "database_id": "63db70a4-15c9-452b-afb7-5c858e32d0ca"
+    }
+  ],
   "routes": [
     {
       "pattern": "parichaybera.beudyami.com",

@@ -311,7 +311,12 @@
         return;
       }
 
+      const consultType = bookingForm.querySelector('input[name="consultType"]:checked')?.value || "In-Clinic Visit";
+      const chosenClinic = step1Clinic ? step1Clinic.value : "";
+
       const payload = {
+        consultType,
+        clinic: consultType === "Online Consultation" ? "" : chosenClinic,
         date: dateInput.value,
         timeIST: slotInput.value,
         timeZone: "Asia/Kolkata",
@@ -339,15 +344,17 @@
       submitBtn.textContent = "Submitting...";
 
       try {
+        let bookingRef = "";
         if (cfg.booking && cfg.booking.submitEndpoint) {
           const resp = await fetch(cfg.booking.submitEndpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           });
-          if (!resp.ok) throw new Error("Booking server returned " + resp.status);
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(data.error || ("Booking server returned " + resp.status));
+          bookingRef = data.bookingRef || "";
         } else {
-          // Local preview mode — no backend connected yet
           sessionStorage.setItem("last_booking_preview", JSON.stringify(payload));
         }
 
@@ -358,8 +365,10 @@
         const confText = bookingForm.querySelector("[data-confirmation-details]");
         if (confText) {
           confText.textContent =
-            `${payload.firstName} ${payload.lastName} · ${payload.date} at ${payload.timeIST} IST · ${payload.phone}` +
-            (cfg.booking && cfg.booking.submitEndpoint ? "" : " (Preview mode: connect SITE_CONFIG.booking.submitEndpoint to send live emails.)");
+            (bookingRef ? `Booking Ref: ${bookingRef} · ` : "") +
+            `${payload.firstName} ${payload.lastName} · ${payload.consultType}` +
+            (payload.clinic ? ` (${payload.clinic})` : "") +
+            ` · ${payload.date} at ${payload.timeIST} IST · ${payload.phone}`;
         }
       } catch (err) {
         if (submitError) {
