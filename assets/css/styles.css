@@ -787,7 +787,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
   color: var(--color-forest-deep);
 }
-.form-group input,
+.form-group input:not([type="radio"]):not([type="checkbox"]),
 .form-group select,
 .form-group textarea {
   width: 100%;
@@ -800,6 +800,31 @@ h1, h2, h3, h4 {
   background: #fff;
 }
 .form-group textarea { min-height: 96px; resize: vertical; }
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+.radio-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.radio-label input[type="radio"],
+.radio-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 3px 0 0;
+  padding: 0;
+  flex-shrink: 0;
+  accent-color: #3f7652;
+}
 .form-hint {
   font-size: 0.78rem;
   color: var(--color-muted);
@@ -1227,11 +1252,35 @@ h1, h2, h3, h4 {
   .conditional-block.is-visible {
     grid-template-columns: minmax(0, 1fr);
   }
+  .booking-shell {
+    padding: 20px 18px;
+  }
+  .step-indicator {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .step-pill {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
   .hero-actions .btn { width: 100%; }
   .floating-actions {
-    right: 12px;
-    bottom: 12px;
+    right: 10px;
+    bottom: 10px;
+    gap: 6px;
   }
+  .fab-book-now {
+    min-height: 38px;
+    padding: 7px 16px;
+    font-size: 0.82rem;
+  }
+  .g-review-fab {
+    padding: 7px 12px;
+    gap: 8px;
+  }
+  .g-review-score { font-size: 0.86rem; }
+  .g-stars { font-size: 0.84rem; }
+  .g-review-count { font-size: 0.68rem; }
   .fab {
     padding: 10px 14px;
     font-size: 0.82rem;
