@@ -273,15 +273,17 @@
       });
     }
 
-    if (backBtn) {
-      backBtn.addEventListener("click", () => {
+    const backBtns = bookingForm.querySelectorAll("[data-prev-step]");
+    backBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
         step2.classList.remove("is-active");
         step1.classList.add("is-active");
         pill2.classList.remove("is-active");
         pill1.classList.remove("is-done");
         pill1.classList.add("is-active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
-    }
+    });
 
     bookingForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -296,7 +298,7 @@
 
       const errors = [];
       if (!first || !last) errors.push("First name and last name are required.");
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("Enter a valid email address.");
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("Enter a valid email address.");
       if (!/^[6-9]\d{9}$/.test(phone)) errors.push("Enter a valid 10-digit Indian mobile number (without +91).");
       if (pin && !/^[1-9]\d{5}$/.test(pin)) errors.push("Enter a valid 6-digit Indian PIN code.");
       if (!dob) errors.push("Date of birth is required.");

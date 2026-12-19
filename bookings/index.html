@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
@@ -120,7 +120,10 @@
           </div>
 
           <div class="form-step" data-step="2">
-            <h2 style="font-size:1.35rem;margin-bottom:6px;">Your Details</h2>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+              <h2 style="font-size:1.35rem;margin:0;">Your Details</h2>
+              <button type="button" class="btn btn-outline btn-sm" data-prev-step>← Change Date &amp; Time</button>
+            </div>
             <p class="form-hint" style="margin-bottom:16px;">Selected slot: <strong data-slot-summary></strong></p>
             <div class="alert-box alert-error" data-submit-error hidden></div>
 
@@ -134,8 +137,8 @@
                 <input id="bk-last" type="text" required autocomplete="family-name" />
               </div>
               <div class="form-group">
-                <label for="bk-email">E-mail *</label>
-                <input id="bk-email" type="email" required autocomplete="email" />
+                <label for="bk-email">E-mail (optional)</label>
+                <input id="bk-email" type="email" autocomplete="email" />
               </div>
               <div class="form-group">
                 <label for="bk-phone">Phone No (+91) *</label>
@@ -205,7 +208,6 @@
                   <option value="">Select</option>
                   <option>Google Search</option>
                   <option>Google Maps</option>
-                  <option>TikTok</option>
                   <option>Instagram</option>
                   <option>Facebook</option>
                   <option>WhatsApp</option>
@@ -318,6 +320,5 @@
 
   <script src="/assets/js/site-config.js"></script>
   <script src="/assets/js/site.js"></script>
-  <script src="/assets/js/google-reviews.js"></script>
 </body>
 </html>
