@@ -1,0 +1,13 @@
+{
+  "name": "drparichaybera",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    {
+      "pattern": "parichaybera.beudyami.com",
+      "custom_domain": true
+    }
+  ]
+}

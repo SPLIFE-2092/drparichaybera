@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Shared client-side interactivity for Dr. Parichaya Bera — Paediatrics & Neonatology (India Replica)
  * - Mobile nav drawer
  * - Active nav highlighting
@@ -142,7 +142,7 @@
       a.target = "_blank";
       a.rel = "noopener noreferrer";
     } else {
-      a.href = "/contact-3/";
+      a.href = "/contact/";
       a.title = "Confirm Indian +91 WhatsApp number in assets/js/site-config.js";
     }
   });

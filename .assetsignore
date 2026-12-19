@@ -1,0 +1,8 @@
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+LOCALIZATION_CHANGELOG.md
+assets/images/*
+!assets/images/drpb/
+!assets/images/drpb/**
