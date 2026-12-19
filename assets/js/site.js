@@ -404,4 +404,67 @@
       io.observe(el);
     });
   }
+
+  // 10. Count-Up Numbers (triggers once when visible)
+  const counters = document.querySelectorAll("[data-count-target]");
+  if (counters.length && "IntersectionObserver" in window) {
+    const cio = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          cio.unobserve(el);
+          const target = parseFloat(el.getAttribute("data-count-target"));
+          const decimals = parseInt(el.getAttribute("data-count-decimals") || "0", 10);
+          const suffix = el.getAttribute("data-count-suffix") || "";
+          const dur = 1100;
+          const start = performance.now();
+          const tick = (now) => {
+            const p = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = (target * eased).toFixed(decimals) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    counters.forEach((c) => cio.observe(c));
+  }
+
+  // 11. Instant Form Validation Ticks on /bookings/
+  const tickRules = [
+    ["#bk-first", (v) => v.trim().length >= 2],
+    ["#bk-last", (v) => v.trim().length >= 1],
+    ["#bk-phone", (v) => /^[6-9]\d{9}$/.test(v.replace(/\s|-/g, ""))],
+    ["#bk-pin", (v) => v.trim() === "" ? false : /^[1-9]\d{5}$/.test(v.trim())],
+    ["#bk-email", (v) => v.trim() === "" ? false : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())]
+  ];
+  tickRules.forEach(([sel, check]) => {
+    const input = document.querySelector(sel);
+    if (!input || !input.parentNode) return;
+    const wrap = document.createElement("div");
+    wrap.className = "input-tick-wrap";
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    const badge = document.createElement("span");
+    badge.className = "form-tick";
+    badge.setAttribute("aria-hidden", "true");
+    badge.textContent = "✓";
+    wrap.appendChild(badge);
+    const update = () => wrap.classList.toggle("is-valid", check(input.value));
+    input.addEventListener("input", update);
+    input.addEventListener("blur", update);
+  });
+
+  // 12. Mobile Sticky Book Bar (hidden on /bookings/)
+  if (!window.location.pathname.startsWith("/bookings")) {
+    const bar = document.createElement("div");
+    bar.className = "sticky-book-bar";
+    bar.setAttribute("aria-label", "Quick booking bar");
+    bar.innerHTML = `<a class="sticky-call" href="tel:+917439904491">Call Now</a><a class="sticky-book" href="/bookings/">Book Appointment</a>`;
+    document.body.appendChild(bar);
+    document.body.classList.add("has-sticky-bar");
+  }
 })();
