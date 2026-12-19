@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Shared client-side interactivity for Dr. Parichaya Bera — Paediatrics & Neonatology (India Replica)
  * - Mobile nav drawer
  * - Active nav highlighting
