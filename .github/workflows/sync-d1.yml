@@ -1,0 +1,23 @@
+name: Sync D1 Database
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - schema.sql
+  workflow_dispatch:
+
+jobs:
+  sync-d1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Execute schema.sql on Cloudflare D1
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: d1 execute drparichaybera-db --remote --file=schema.sql
