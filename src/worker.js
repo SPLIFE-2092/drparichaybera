@@ -662,17 +662,31 @@ export default {
         `SELECT slug, title, excerpt, category, cover_image, published_at FROM posts WHERE status = 'published' ORDER BY published_at DESC`
       ).all();
 
-      const cards = results.length
-        ? results.map((p) => `
-          <article class="service-card">
-            <img src="${esc(p.cover_image || "/assets/images/drpb/dr-bera-with-child.jpg")}" alt="${esc(p.title)}" loading="lazy" />
-            <div class="service-card-body">
-              <span class="eyebrow" style="margin-bottom:6px;">${esc(p.category)}</span>
-              <h2 style="font-size:1.22rem;margin-bottom:10px;"><a href="/blog/${esc(p.slug)}/">${esc(p.title)}</a></h2>
-              <p>${esc(p.excerpt)}</p>
-              <a href="/blog/${esc(p.slug)}/" class="btn btn-outline btn-sm">Read Article</a>
+      const categories = [...new Set(results.map((p) => p.category).filter(Boolean))];
+      const categoryStrip = categories.length
+        ? `<div class="blog-cats"><span class="blog-cat is-active">All Guides</span>${categories.map((c) => `<span class="blog-cat">${esc(c)}</span>`).join("")}</div>`
+        : "";
+
+      const listItems = results.length
+        ? results.map((p) => {
+            const dateLabel = p.published_at
+              ? new Date(p.published_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+              : "";
+            return `
+          <a class="blog-row" href="/blog/${esc(p.slug)}/">
+            <div class="blog-row-thumb">
+              <img src="${esc(p.cover_image || "/assets/images/drpb/dr-bera-with-child.jpg")}" alt="${esc(p.title)}" loading="lazy" />
             </div>
-          </article>`).join("")
+            <div class="blog-row-body">
+              <div class="blog-row-meta">
+                <span class="blog-row-cat">${esc(p.category)}</span>
+                ${dateLabel ? `<span class="blog-row-date">${esc(dateLabel)}</span>` : ""}
+              </div>
+              <h2 class="blog-row-title">${esc(p.title)}</h2>
+              <p class="blog-row-excerpt">${esc(p.excerpt)}</p>
+            </div>
+          </a>`;
+          }).join("")
         : `<p class="lead">Articles are coming soon.</p>`;
 
       const html = layoutShell({
@@ -680,16 +694,147 @@ export default {
         description: "Evidence-based child health, newborn care, preterm guidance, and vaccination articles authored by Dr. Parichaya Bera, Kolkata.",
         canonicalPath: "/blog/",
         bodyHtml: `
-          <section class="page-hero">
+          <style>
+            .blog-hub-header {
+              background: #f6f8f5;
+              border-bottom: 1px solid #e2e8e2;
+              padding: 20px 0 14px;
+            }
+            .blog-hub-header h1 {
+              font-size: 1.55rem;
+              line-height: 1.2;
+              margin: 0 0 6px;
+              color: #163020;
+            }
+            .blog-hub-sub {
+              margin: 0 0 12px;
+              font-size: 0.9rem;
+              color: #4b5c51;
+              line-height: 1.4;
+            }
+            .blog-cats {
+              display: flex;
+              gap: 8px;
+              overflow-x: auto;
+              padding-bottom: 2px;
+              scrollbar-width: none;
+            }
+            .blog-cats::-webkit-scrollbar { display: none; }
+            .blog-cat {
+              flex: 0 0 auto;
+              font-size: 0.78rem;
+              font-weight: 600;
+              padding: 5px 12px;
+              border-radius: 999px;
+              background: #ffffff;
+              color: #2f5e41;
+              border: 1px solid #d2ddd4;
+            }
+            .blog-cat.is-active {
+              background: #2f5e41;
+              color: #ffffff;
+              border-color: #2f5e41;
+            }
+            .blog-feed-section {
+              background: #ffffff;
+              padding: 8px 0 40px;
+            }
+            .blog-list {
+              display: flex;
+              flex-direction: column;
+            }
+            .blog-row {
+              display: flex;
+              gap: 14px;
+              align-items: flex-start;
+              padding: 16px 0;
+              border-bottom: 1px solid #e8ece9;
+              text-decoration: none;
+              color: inherit;
+              transition: background-color 0.15s ease;
+            }
+            .blog-row:last-child { border-bottom: none; }
+            .blog-row:hover .blog-row-title { color: #2f5e41; }
+            .blog-row-thumb {
+              flex: 0 0 112px;
+              width: 112px;
+              height: 82px;
+              border-radius: 8px;
+              overflow: hidden;
+              background: #eef2ef;
+            }
+            .blog-row-thumb img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              display: block;
+            }
+            .blog-row-body {
+              flex: 1 1 auto;
+              min-width: 0;
+            }
+            .blog-row-meta {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              margin-bottom: 4px;
+              font-size: 0.72rem;
+              line-height: 1.2;
+            }
+            .blog-row-cat {
+              font-weight: 700;
+              text-transform: uppercase;
+              letter-spacing: 0.04em;
+              color: #2f5e41;
+            }
+            .blog-row-date {
+              color: #6b7a70;
+            }
+            .blog-row-title {
+              font-size: 1rem;
+              line-height: 1.3;
+              font-weight: 700;
+              margin: 0 0 4px;
+              color: #16241b;
+              display: -webkit-box;
+              -webkit-line-clamp: 3;
+              -webkit-box-orient: vertical;
+              overflow: hidden;
+            }
+            .blog-row-excerpt {
+              font-size: 0.85rem;
+              line-height: 1.4;
+              color: #4f5e54;
+              margin: 0;
+              display: -webkit-box;
+              -webkit-line-clamp: 2;
+              -webkit-box-orient: vertical;
+              overflow: hidden;
+            }
+            @media (min-width: 768px) {
+              .blog-hub-header { padding: 28px 0 18px; }
+              .blog-hub-header h1 { font-size: 2rem; }
+              .blog-row { gap: 22px; padding: 20px 0; }
+              .blog-row-thumb {
+                flex: 0 0 210px;
+                width: 210px;
+                height: 132px;
+                border-radius: 10px;
+              }
+              .blog-row-title { font-size: 1.25rem; margin-bottom: 6px; }
+              .blog-row-excerpt { font-size: 0.94rem; -webkit-line-clamp: 2; }
+            }
+          </style>
+          <section class="blog-hub-header">
             <div class="container">
-              <span class="eyebrow">Parent Education &amp; Guides</span>
               <h1>Pediatric &amp; Neonatal Care Blog</h1>
-              <p class="lead">Clear, medically reviewed articles by Dr. Parichaya Bera (WBMC Reg. 67340) for parents across Kolkata and India.</p>
+              <p class="blog-hub-sub">Medically reviewed guides by Dr. Parichaya Bera (WBMC Reg. 67340) for parents across India.</p>
+              ${categoryStrip}
             </div>
           </section>
-          <section class="section section-white">
+          <section class="blog-feed-section">
             <div class="container">
-              <div class="cards-grid-3">${cards}</div>
+              <div class="blog-list">${listItems}</div>
             </div>
           </section>`
       });
