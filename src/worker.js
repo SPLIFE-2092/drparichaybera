@@ -662,11 +662,6 @@ export default {
         `SELECT slug, title, excerpt, category, cover_image, published_at FROM posts WHERE status = 'published' ORDER BY published_at DESC`
       ).all();
 
-      const categories = [...new Set(results.map((p) => p.category).filter(Boolean))];
-      const categoryStrip = categories.length
-        ? `<div class="blog-cats"><span class="blog-cat is-active">All Guides</span>${categories.map((c) => `<span class="blog-cat">${esc(c)}</span>`).join("")}</div>`
-        : "";
-
       const listItems = results.length
         ? results.map((p) => {
             const dateLabel = p.published_at
@@ -707,33 +702,10 @@ export default {
               color: #163020;
             }
             .blog-hub-sub {
-              margin: 0 0 12px;
+              margin: 0;
               font-size: 0.9rem;
               color: #4b5c51;
               line-height: 1.4;
-            }
-            .blog-cats {
-              display: flex;
-              gap: 8px;
-              overflow-x: auto;
-              padding-bottom: 2px;
-              scrollbar-width: none;
-            }
-            .blog-cats::-webkit-scrollbar { display: none; }
-            .blog-cat {
-              flex: 0 0 auto;
-              font-size: 0.78rem;
-              font-weight: 600;
-              padding: 5px 12px;
-              border-radius: 999px;
-              background: #ffffff;
-              color: #2f5e41;
-              border: 1px solid #d2ddd4;
-            }
-            .blog-cat.is-active {
-              background: #2f5e41;
-              color: #ffffff;
-              border-color: #2f5e41;
             }
             .blog-feed-section {
               background: #ffffff;
@@ -829,7 +801,6 @@ export default {
             <div class="container">
               <h1>Pediatric &amp; Neonatal Care Blog</h1>
               <p class="blog-hub-sub">Medically reviewed guides by Dr. Parichaya Bera (WBMC Reg. 67340) for parents across India.</p>
-              ${categoryStrip}
             </div>
           </section>
           <section class="blog-feed-section">
