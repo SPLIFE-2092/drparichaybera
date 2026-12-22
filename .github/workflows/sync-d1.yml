@@ -1,4 +1,4 @@
-name: Sync D1 Database
+name: Sync D1 & Deploy Worker
 
 on:
   push:
@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - schema.sql
+      - src/**
+      - wrangler.jsonc
+      - .github/workflows/sync-d1.yml
   workflow_dispatch:
 
 jobs:
@@ -21,3 +24,10 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: d1 execute drparichaybera-db --remote --file=schema.sql
+
+      - name: Deploy Cloudflare Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
